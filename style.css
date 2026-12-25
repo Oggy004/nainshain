@@ -1,0 +1,447 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #100817;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    background-image: radial-gradient(circle at 15% 10%, #3b164d55 0, transparent 30%),
+        radial-gradient(circle at 85% 70%, #32144b44 0, transparent 32%);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -18%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 24% 20%, #ff3d9160 0, transparent 24%),
+        radial-gradient(ellipse at 78% 35%, #8d46ff55 0, transparent 25%),
+        radial-gradient(ellipse at 55% 88%, #d72d9d45 0, transparent 28%);
+    filter: blur(70px);
+    opacity: .75;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.navbar {
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+    border-bottom: 1px solid #ffffff12;
+}
+
+.brand {
+    font-size: 23px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.logo {
+    width: 42px;
+    height: 42px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 8px 22px #ff3d9140;
+}
+
+.brand-icon {
+    background: linear-gradient(135deg, #ff3d91, #a855f7);
+    border-radius: 12px;
+    padding: 5px 12px;
+}
+
+.pink {
+    color: #ff4e9b;
+}
+
+.nav-btn, .secondary-btn {
+    border: 1px solid #ffffff40;
+    padding: 11px 22px;
+    border-radius: 30px;
+    font-size: 13px;
+    transition: .25s;
+}
+
+.nav-btn:hover, .secondary-btn:hover {
+    border-color: #ff65a9;
+    color: #ff9bc4;
+    transform: translateY(-2px);
+}
+
+.hero {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 70px 12%;
+    gap: 40px;
+    background:
+        radial-gradient(ellipse at 80% 40%, #831b6330, transparent 45%),
+        linear-gradient(180deg, transparent, #0c0610aa);
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.tag, .section-heading span {
+    color: #ff65a9;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: clamp(48px, 7vw, 78px);
+    line-height: 1.15;
+    margin: 20px 0;
+    font-weight: 800;
+}
+
+h1 span {
+    background: linear-gradient(90deg, #ff4b9b, #b56bff);
+    color: transparent;
+    background-clip: text;
+}
+
+.hero-content > p {
+    color: #b8adbf;
+    line-height: 1.9;
+    max-width: 460px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin: 32px 0;
+    flex-wrap: wrap;
+}
+
+.primary-btn {
+    background: linear-gradient(110deg, #ff398c, #a64bfa);
+    padding: 15px 25px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 700;
+    display: inline-block;
+    box-shadow: 0 8px 30px #ff398c35;
+    transition: .3s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px #ff398c70;
+}
+
+.trust {
+    display: flex;
+    gap: 22px;
+    color: #d8cbdc;
+    font-size: 13px;
+}
+
+.hero-visual {
+    position: relative;
+    z-index: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.glow {
+    position: absolute;
+    width: 430px;
+    height: 500px;
+    background: radial-gradient(ellipse, #ff3d91aa 0, #9c42e855 45%, transparent 72%);
+    filter: blur(65px);
+    opacity: .68;
+    z-index: -1;
+}
+
+.hero-video-frame {
+    position: relative;
+    width: min(300px, 75vw);
+    height: 530px;
+    padding: 10px;
+    border: 1px solid #ff75b855;
+    border-radius: 34px;
+    background: linear-gradient(145deg, #ff4e9b, #8f48e8 45%, #24132f);
+    box-shadow: 0 22px 55px #0008, 0 0 35px #ff398c25, inset 0 1px #ffffff55;
+    transform: rotate(3deg);
+    overflow: hidden;
+    transition: transform .3s, box-shadow .3s;
+}
+
+.hero-video-frame:hover {
+    transform: rotate(1deg) translateY(-5px);
+    box-shadow: 0 28px 65px #0009, 0 0 45px #ff398c40, inset 0 1px #ffffff55;
+}
+
+.hero-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 25px;
+    object-fit: cover;
+    background: #100817;
+}
+
+.features, .install {
+    padding: 100px 10%;
+    text-align: center;
+}
+
+.section-heading h2 {
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: #a99db0;
+    font-size: 14px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 50px;
+}
+
+.feature-card {
+    background: linear-gradient(145deg, #24152e, #170e20);
+    border: 1px solid #ffffff12;
+    border-radius: 20px;
+    padding: 30px 20px;
+    text-align: left;
+    transition: .3s;
+    box-shadow: 0 14px 30px #00000018;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+    border-color: #ff4e9b80;
+}
+
+.feature-icon {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    margin-bottom: 20px;
+    border: 1px solid #ff65a955;
+    border-radius: 12px;
+    color: #ff80b7;
+    font-size: 13px;
+    font-weight: 700;
+    background: #ff4e9b14;
+}
+
+.feature-card h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: #a99db0;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.download-section {
+    padding: 70px 10%;
+}
+
+.download-box {
+    background:
+        radial-gradient(circle at 50% 0%, #ff3c9735, transparent 60%),
+        #211329;
+    border: 1px solid #ff4e9b40;
+    border-radius: 30px;
+    padding: 75px 20px;
+    text-align: center;
+}
+
+.download-heart {
+    display: grid;
+    width: 54px;
+    height: 54px;
+    place-items: center;
+    margin: 0 auto 20px;
+    border: 1px solid #ff65a955;
+    border-radius: 18px;
+    color: #ff80b7;
+    font-size: 24px;
+    font-weight: 800;
+    background: #ff4e9b14;
+}
+
+.download-box h2 {
+    font-size: clamp(28px, 5vw, 45px);
+    margin: 15px 0;
+}
+
+.download-box p {
+    color: #b8adbf;
+    margin-bottom: 30px;
+}
+
+.download-btn {
+    margin-bottom: 15px;
+}
+
+.download-box small {
+    display: block;
+    color: #a99db0;
+    font-size: 11px;
+}
+
+.install-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 45px;
+}
+
+.install-steps div {
+    background: #1b1023;
+    padding: 30px;
+    border-radius: 18px;
+    text-align: left;
+    border: 1px solid #ffffff0b;
+}
+
+.install-steps b {
+    color: #ff4e9b;
+    font-size: 28px;
+}
+
+.install-steps h3 {
+    margin: 15px 0 8px;
+}
+
+.install-steps p {
+    color: #a99db0;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+footer {
+    border-top: 1px solid #ffffff15;
+    padding: 45px 10%;
+    text-align: center;
+}
+
+footer .brand {
+    justify-content: center;
+}
+
+footer p {
+    color: #b8adbf;
+    margin: 15px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 20px;
+    font-size: 13px;
+    color: #ff70ae;
+}
+
+footer small {
+    color: #817487;
+    font-size: 11px;
+}
+
+@media(max-width: 900px) {
+    .hero {
+        padding: 60px 7%;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    .navbar {
+        padding: 0 6%;
+        height: 70px;
+    }
+
+    .brand {
+        font-size: 19px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 65px 7% 40px;
+    }
+
+    .hero-content > p {
+        margin: auto;
+    }
+
+    .hero-buttons, .trust {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        margin-top: 20px;
+    }
+
+    .hero-video-frame {
+        height: 500px;
+        transform: none;
+    }
+
+    .hero-video-frame:hover {
+        transform: translateY(-3px);
+    }
+
+    .features, .install {
+        padding: 75px 7%;
+    }
+
+    .section-heading h2 {
+        font-size: 29px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .install-steps {
+        grid-template-columns: 1fr;
+    }
+
+    .download-section {
+        padding: 40px 6%;
+    }
+
+    .download-box {
+        padding: 55px 18px;
+    }
+}
